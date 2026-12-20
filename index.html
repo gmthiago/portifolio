@@ -121,13 +121,20 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 .mnav{display:none;gap:10px;margin-top:16px}
 .mnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:none;color:var(--ink);font-size:18px;cursor:pointer}
 .mnav button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+nav .wrap>div{align-items:center}
+.lang{display:flex;gap:6px;margin-left:4px}
+.lang button{width:42px;height:32px;padding:0;border:1.5px solid var(--line);border-radius:8px;background:none;cursor:pointer;display:grid;place-items:center}
+.lang button:hover{border-color:var(--soft)}
+.lang button[aria-pressed=true]{border-color:var(--acc)}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lang svg{width:30px;height:21px;display:block;border-radius:2px}
 @media(max-width:1000px){.mnav{display:flex}}
 @media(max-width:720px){.grid2,.job{grid-template-columns:minmax(0,1fr)}.hero svg{opacity:.22;right:-30vw;width:90vw}nav div{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Thiago<span class="dot">.</span></b><div><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div></div></nav>
+<nav><div class="wrap"><b>Thiago<span class="dot">.</span></b><div><a href="#sobre" data-i18n="nav1">Sobre</a><a href="#experiencia" data-i18n="nav2">Experiência</a><a href="#projetos" data-i18n="nav3">Projetos</a><a href="#contato" data-i18n="nav4">Contato</a><span class="lang" role="group" aria-label="Idioma" data-i18n-aria="langGroup"><button type="button" data-lang="pt" aria-pressed="true" aria-label="Português" title="Português"><svg viewBox="0 0 20 14" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/><path d="M6.8 6.3q3.4-1 6.5 1.3" fill="none" stroke="#fff" stroke-width=".6"/></svg></button><button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 247 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="usStars" width="16.5" height="14" patternUnits="userSpaceOnUse"><circle cx="8.25" cy="7" r="3" fill="#fff"/></pattern></defs><rect width="247" height="130" fill="#fff"/><path d="M0 0h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0z" fill="#b22234"/><rect width="99" height="70" fill="#3c3b6e"/><rect width="99" height="70" fill="url(#usStars)"/></svg></button></span></div></div></nav>
 
 <header class="band hero">
   <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -139,9 +146,9 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
   <div class="wrap">
     <h1>Thiago Gomes Marcelino</h1>
     <p class="role">Full Stack Developer</p>
-    <p class="lead">Quase 10 anos em tecnologia, do suporte ao desenvolvimento full stack. Gosto de arquitetura de sistemas, integrações e aplicações web e mobile.</p>
+    <p class="lead" data-i18n="lead">Quase 10 anos em tecnologia, do suporte ao desenvolvimento full stack. Gosto de arquitetura de sistemas, integrações e aplicações web e mobile.</p>
     <div class="btns">
-      <a class="btn main" href="#projetos">Ver projetos</a>
+      <a class="btn main" href="#projetos" data-i18n="seeProj">Ver projetos</a>
       <a class="btn" href="https://www.linkedin.com/in/gmthiago" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/gmthiago" target="_blank" rel="noopener">GitHub</a>
     </div>
@@ -150,26 +157,26 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 
 <section id="sobre" class="band about">
   <div class="wrap grid2">
-    <h2>Sobre</h2>
+    <h2 data-i18n="about">Sobre</h2>
     <div>
-      <p>Comecei na Jtech como estagiário em 2017. Passei pelo suporte técnico, onde aprendi a entender o sistema pelo lado de quem usa, e em 2021 fui para o desenvolvimento.</p>
-      <p>Hoje sou full stack developer pela Koopere, atuando no contrato da Jtech. Gosto de entender como os sistemas funcionam por dentro: como as partes conversam, onde ficam os dados e o que mantém uma solução simples à medida que cresce.</p>
+      <p data-i18n="about1">Comecei na Jtech como estagiário em 2017. Passei pelo suporte técnico, onde aprendi a entender o sistema pelo lado de quem usa, e em 2021 fui para o desenvolvimento.</p>
+      <p data-i18n="about2">Hoje sou full stack developer pela Koopere, atuando no contrato da Jtech. Gosto de entender como os sistemas funcionam por dentro: como as partes conversam, onde ficam os dados e o que mantém uma solução simples à medida que cresce.</p>
     </div>
   </div>
 </section>
 
 <section id="experiencia" class="band">
   <div class="wrap">
-    <h2>Experiência</h2>
-    <p class="mlead">Mais de oito anos na Jtech, do estágio ao desenvolvimento, e desde 2025 na Koopere.</p>
-    <div class="march" id="xp" tabindex="0" aria-label="Linha do tempo da experiência, do primeiro ao cargo atual"></div>
-    <div class="mnav"><button type="button" id="mPrev" aria-label="Cargos anteriores">←</button><button type="button" id="mNext" aria-label="Próximos cargos">→</button></div>
+    <h2 data-i18n="xp">Experiência</h2>
+    <p class="mlead" data-i18n="xpLead">Mais de oito anos na Jtech, do estágio ao desenvolvimento, e desde 2025 na Koopere.</p>
+    <div class="march" id="xp" tabindex="0" aria-label="Linha do tempo da experiência, do primeiro ao cargo atual" data-i18n-aria="xpAria"></div>
+    <div class="mnav"><button type="button" id="mPrev" aria-label="Cargos anteriores" data-i18n-aria="prev">←</button><button type="button" id="mNext" aria-label="Próximos cargos" data-i18n-aria="next">→</button></div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap grid2">
-    <h2>Habilidades</h2>
+    <h2 data-i18n="skills">Habilidades</h2>
     <div>
       <div class="skills" id="skills"></div>
     </div>
@@ -178,49 +185,49 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 
 <section id="projetos" class="band alt">
   <div class="wrap">
-    <h2>Projetos</h2>
-    <p class="mlead">As telas dos projetos aparecem com dados de exemplo.</p>
+    <h2 data-i18n="proj">Projetos</h2>
+    <p class="mlead" data-i18n="projLead">As telas dos projetos aparecem com dados de exemplo.</p>
     <div class="projects">
       <article class="proj">
-        <div class="art shot" role="img" aria-label="Tela inicial do Finanças com dados de exemplo"><div class="ph">
+        <div class="art shot" role="img" aria-label="Tela inicial do Finanças com dados de exemplo" data-i18n-aria="fAria"><div class="ph">
           <h4>Finanças</h4>
-          <div class="seg"><i class="on">Início</i><i>Gastos</i><i>Mensais</i><i>Carteira</i></div>
-          <div class="c"><div class="ey">Previsão para janeiro</div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:.5em"><div class="big">64%</div><div style="text-align:right"><b style="color:var(--pg);font-size:1.15em">R$ 2.987,60</b><div class="d">livre em janeiro</div></div></div><div class="d">já comprometido: R$ 5.312,40 de R$ 8.300,00</div><div class="bar"><b style="width:52%;background:var(--pbl)"></b><b style="width:12%;background:var(--pbl);opacity:.45"></b></div></div>
-          <div class="c"><div class="ey">Gastos de dezembro</div><div class="big">R$ 4.218,90</div><div class="d">6% a menos que novembro</div><div class="bar"><b style="width:30%;background:#34c759"></b><b style="width:19%;background:#ff9f0a"></b><b style="width:14%;background:#5e5ce6"></b><b style="width:37%;background:#8e8e93"></b></div><ul class="cats"><li><i style="background:#34c759"></i><span>Mercado</span>R$ 1.284,30</li><li><i style="background:#ff9f0a"></i><span>Restaurantes</span>R$ 812,50</li><li><i style="background:#5e5ce6"></i><span>Transporte</span>R$ 604,00</li></ul></div>
-          <div class="c"><div class="ey">Total investido</div><div class="big">R$ 38.240,15</div><div class="d"><b style="color:var(--pg)">+R$ 2.981,40</b> de rentabilidade · 8,5%</div></div>
+          <div class="seg" data-i18n="fSeg"><i class="on">Início</i><i>Gastos</i><i>Mensais</i><i>Carteira</i></div>
+          <div class="c"><div class="ey" data-i18n="f1">Previsão para janeiro</div><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:.5em"><div class="big">64%</div><div style="text-align:right"><b style="color:var(--pg);font-size:1.15em">R$ 2.987,60</b><div class="d" data-i18n="f2">livre em janeiro</div></div></div><div class="d" data-i18n="f3">já comprometido: R$ 5.312,40 de R$ 8.300,00</div><div class="bar"><b style="width:52%;background:var(--pbl)"></b><b style="width:12%;background:var(--pbl);opacity:.45"></b></div></div>
+          <div class="c"><div class="ey" data-i18n="f4">Gastos de dezembro</div><div class="big">R$ 4.218,90</div><div class="d" data-i18n="f5">6% a menos que novembro</div><div class="bar"><b style="width:30%;background:#34c759"></b><b style="width:19%;background:#ff9f0a"></b><b style="width:14%;background:#5e5ce6"></b><b style="width:37%;background:#8e8e93"></b></div><ul class="cats"><li><i style="background:#34c759"></i><span data-i18n="f6">Mercado</span>R$ 1.284,30</li><li><i style="background:#ff9f0a"></i><span data-i18n="f7">Restaurantes</span>R$ 812,50</li><li><i style="background:#5e5ce6"></i><span data-i18n="f8">Transporte</span>R$ 604,00</li></ul></div>
+          <div class="c"><div class="ey" data-i18n="f9">Total investido</div><div class="big">R$ 38.240,15</div><div class="d" data-i18n="f10"><b style="color:var(--pg)">+R$ 2.981,40</b> de rentabilidade · 8,5%</div></div>
         </div></div>
         <h3>Finanças</h3>
-        <p>Controle de gastos pessoal com visual minimalista, para celular e computador. Importa faturas em PDF, Excel, CSV, OFX e foto, divide gastos entre pessoas, acompanha parcelamentos e contas recorrentes, e mostra a carteira de investimentos com cotações e um painel do mês.</p>
+        <p data-i18n="fDesc">Controle de gastos pessoal com visual minimalista, para celular e computador. Importa faturas em PDF, Excel, CSV, OFX e foto, divide gastos entre pessoas, acompanha parcelamentos e contas recorrentes, e mostra a carteira de investimentos com cotações e um painel do mês.</p>
         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>pdf.js</span><span>SheetJS</span><span>Claude</span></div>
-        <div class="links"><a href="https://github.com/gmthiago/financial-tracker" target="_blank" rel="noopener">Ver código no GitHub →</a></div>
+        <div class="links"><a href="https://github.com/gmthiago/financial-tracker" target="_blank" rel="noopener" data-i18n="code">Ver código no GitHub →</a></div>
       </article>
       <article class="proj">
-        <div class="art shot" role="img" aria-label="Tela do Find my meal com dados de exemplo"><div class="ph">
+        <div class="art shot" role="img" aria-label="Tela do Find my meal com dados de exemplo" data-i18n-aria="mAria"><div class="ph">
           <h4>Find my meal</h4>
-          <div class="sub">Segunda, 12h10 <span class="pill">Trindade</span></div>
-          <div class="row3"><div><b style="color:var(--pg)">6</b><span>abertos agora</span></div><div><b style="color:var(--po)">2</b><span>com promoção hoje</span></div><div><b style="color:var(--pbl)">3</b><span>abertos onde nunca fui</span></div></div>
-          <div class="seg"><i class="on">Abertos</i><i>Todos</i><i>Promoção hoje</i></div>
-          <div class="grp">Em Trindade</div>
+          <div class="sub" data-i18n="m1">Segunda, 12h10 <span class="pill">Trindade</span></div>
+          <div class="row3"><div><b style="color:var(--pg)">6</b><span data-i18n="m2">abertos agora</span></div><div><b style="color:var(--po)">2</b><span data-i18n="m3">com promoção hoje</span></div><div><b style="color:var(--pbl)">3</b><span data-i18n="m4">abertos onde nunca fui</span></div></div>
+          <div class="seg" data-i18n="m5"><i class="on">Abertos</i><i>Todos</i><i>Promoção hoje</i></div>
+          <div class="grp" data-i18n="m6">Em Trindade</div>
           <div class="li">
-            <div class="r"><span class="ck"></span><div><b>Cantina Bella Massa</b><small>Italiano · Trindade</small><span class="st" style="color:var(--pg)">Aberto <em>até 15h</em></span><span class="t o">Hoje: massa em dobro</span></div></div>
-            <div class="r"><span class="ck y"></span><div><b>Sushi Kaizen</b><small>Japonês · Trindade</small><span class="st" style="color:var(--po)">Fecha em 25 min</span><span class="t">Já fui · 12/12</span></div></div>
-            <div class="r"><span class="ck"></span><div><b>Empório Natural</b><small>Vegetariano · Trindade</small><span class="st" style="color:var(--pg)">Aberto <em>até 16h</em></span></div></div>
+            <div class="r"><span class="ck"></span><div><b>Cantina Bella Massa</b><small data-i18n="m7">Italiano · Trindade</small><span class="st" style="color:var(--pg)" data-i18n="m8">Aberto <em>até 15h</em></span><span class="t o" data-i18n="m9">Hoje: massa em dobro</span></div></div>
+            <div class="r"><span class="ck y"></span><div><b>Sushi Kaizen</b><small data-i18n="m10">Japonês · Trindade</small><span class="st" style="color:var(--po)" data-i18n="m11">Fecha em 25 min</span><span class="t" data-i18n="m12">Já fui · 12/12</span></div></div>
+            <div class="r"><span class="ck"></span><div><b>Empório Natural</b><small data-i18n="m13">Vegetariano · Trindade</small><span class="st" style="color:var(--pg)" data-i18n="m14">Aberto <em>até 16h</em></span></div></div>
           </div>
         </div></div>
         <h3>Find my meal</h3>
-        <p>Sabe quando você está no escritório e não sabe onde vai almoçar? Este app foi pensado para essa situação. Ele mostra os restaurantes do bairro que estão abertos agora, quando cada um fecha, a promoção do dia e os lugares onde você já foi. O Claude procura na web restaurantes com horário de funcionamento, e o "aberto agora" é calculado no próprio aparelho.</p>
+        <p data-i18n="mDesc">Sabe quando você está no escritório e não sabe onde vai almoçar? Este app foi pensado para essa situação. Ele mostra os restaurantes do bairro que estão abertos agora, quando cada um fecha, a promoção do dia e os lugares onde você já foi. O Claude procura na web restaurantes com horário de funcionamento, e o "aberto agora" é calculado no próprio aparelho.</p>
         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Claude</span></div>
-        <div class="links"><a href="https://github.com/gmthiago/find-my-meal" target="_blank" rel="noopener">Ver código no GitHub →</a></div>
+        <div class="links"><a href="https://github.com/gmthiago/find-my-meal" target="_blank" rel="noopener" data-i18n="code">Ver código no GitHub →</a></div>
       </article>
-      <div class="empty next"><h3>Próximo projeto</h3><p>Novos projetos entram aqui assim que ficarem prontos, sempre com o código no GitHub.</p></div>
+      <div class="empty next"><h3 data-i18n="nextT">Próximo projeto</h3><p data-i18n="nextP">Novos projetos entram aqui assim que ficarem prontos, sempre com o código no GitHub.</p></div>
     </div>
   </div>
 </section>
 
 <section id="contato" class="band contact">
   <div class="wrap">
-    <h2>Vamos conversar<span class="dot">.</span></h2>
-    <p class="lead">A forma mais rápida de falar comigo é pelo LinkedIn. O código dos projetos fica no GitHub.</p>
+    <h2 data-i18n="talk">Vamos conversar<span class="dot">.</span></h2>
+    <p class="lead" data-i18n="talkP">A forma mais rápida de falar comigo é pelo LinkedIn. O código dos projetos fica no GitHub.</p>
     <div class="btns">
       <a class="btn main" href="https://www.linkedin.com/in/gmthiago" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/gmthiago" target="_blank" rel="noopener">GitHub</a>
@@ -233,14 +240,14 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 <script>
 {
   const steps = [
-    ['mar 2017','Estagiário',0],
-    ['mar 2018','Auxiliar Analista de Suporte',1],
-    ['abr 2019','Analista de suporte técnico',1],
-    ['mar 2020','Analista de Suporte Pleno',1],
-    ['ago 2021','Programador júnior',2],
-    ['out 2022','Desenvolvedor Full Stack Júnior',2],
-    ['jul 2024','Desenvolvedor Full Stack Pleno',2],
-    ['set 2025 · atual','Full Stack Developer',2]
+    ['mar 2017','Estagiário',0,'Mar 2017','Intern'],
+    ['mar 2018','Auxiliar Analista de Suporte',1,'Mar 2018','Support Analyst Assistant'],
+    ['abr 2019','Analista de suporte técnico',1,'Apr 2019','Technical Support Analyst'],
+    ['mar 2020','Analista de Suporte Pleno',1,'Mar 2020','Mid-level Support Analyst'],
+    ['ago 2021','Programador júnior',2,'Aug 2021','Junior Programmer'],
+    ['out 2022','Desenvolvedor Full Stack Júnior',2,'Oct 2022','Junior Full Stack Developer'],
+    ['jul 2024','Desenvolvedor Full Stack Pleno',2,'Jul 2024','Mid-level Full Stack Developer'],
+    ['set 2025 · atual','Full Stack Developer',2,'Sep 2025 · present','Full Stack Developer']
   ];
   const n = steps.length;
   const prop = (k, c) => k === 0
@@ -254,15 +261,74 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
     return `<svg viewBox="-50 -190 110 194" aria-hidden="true"><g transform="scale(${s}) rotate(${lean})" stroke="${c}" stroke-linecap="round" fill="none"><line x1="0" y1="-80" x2="-15" y2="0" stroke-width="10"/><line x1="0" y1="-80" x2="17" y2="0" stroke-width="10"/><line x1="0" y1="-80" x2="2" y2="-136" stroke-width="18"/><line x1="2" y1="-130" x2="-13" y2="-90" stroke-width="8"/><line x1="2" y1="-130" x2="18" y2="-98" stroke-width="8"/><circle cx="4" cy="-156" r="14" fill="${c}" stroke="none"/>${prop(k, c)}</g></svg>`;
   };
   const skills = [
-    ['Java',1],['JavaScript',1],['TypeScript',1],['Flutter',1],['Kafka',1],['JUnit',1],['Swagger',1],['Omnichannel',1],['Desenvolvimento full stack',1],['Desenvolvimento com IA',1],['GitHub Copilot',1],['Codex',1],['Claude',1],['Arquitetura de sistemas'],['Integrações e APIs'],['Desenvolvimento web'],['Desenvolvimento mobile']
+    ['Java',1],['JavaScript',1],['TypeScript',1],['Flutter',1],['Kafka',1],['JUnit',1],['Swagger',1],['Omnichannel',1],['Desenvolvimento full stack',1,'Full stack development'],['Desenvolvimento com IA',1,'AI-assisted development'],['GitHub Copilot',1],['Codex',1],['Claude',1],['Arquitetura de sistemas',0,'System architecture'],['Integrações e APIs',0,'Integrations and APIs'],['Desenvolvimento web',0,'Web development'],['Desenvolvimento mobile',0,'Mobile development']
   ];
   const march = document.getElementById('xp');
-  march.innerHTML = steps.map(([w, r, k], i) => `<div class="step${i === n - 1 ? ' now' : ''}">${fig(i, k)}<time>${w}</time><h3>${r}</h3></div>`).join('') +
-    `<div class="co" style="grid-column:1/${n}">Jtech Soluções em Informática<span>mar 2017 – ago 2025 · 8 anos e 6 meses</span></div><div class="co now" style="grid-column:${n}/${n + 1}">Koopere<span>tempo integral, no contrato da Jtech</span></div>`;
+
   const go = d => march.scrollBy({left: d * march.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   document.getElementById('mPrev').addEventListener('click', () => go(-1));
   document.getElementById('mNext').addEventListener('click', () => go(1));
-  document.getElementById('skills').innerHTML = skills.map(([s,k]) => `<span${k?' class="k"':''}>${s}</span>`).join('');
+  const EN = {
+    nav1: 'About', nav2: 'Experience', nav3: 'Projects', nav4: 'Contact', langGroup: 'Language',
+    lead: 'Almost 10 years in tech, from support to full stack development. I enjoy system architecture, integrations, and web and mobile applications.',
+    seeProj: 'See projects',
+    about: 'About',
+    about1: 'I started at Jtech as an intern in 2017. I spent a few years in technical support, where I learned to understand the system from the user’s side, and in 2021 I moved into development.',
+    about2: 'Today I’m a full stack developer at Koopere, working on the Jtech contract. I like understanding how systems work on the inside: how the parts talk to each other, where the data lives, and what keeps a solution simple as it grows.',
+    xp: 'Experience',
+    xpLead: 'More than eight years at Jtech, from intern to developer, and at Koopere since 2025.',
+    xpAria: 'Career timeline, from the first role to the current one', prev: 'Previous roles', next: 'Next roles',
+    skills: 'Skills',
+    proj: 'Projects',
+    projLead: 'Project screens are shown with sample data.',
+    fAria: 'Finanças home screen with sample data',
+    fSeg: '<i class="on">Home</i><i>Expenses</i><i>Monthly</i><i>Investments</i>',
+    f1: 'January forecast', f2: 'free in January', f3: 'already committed: R$ 5.312,40 of R$ 8.300,00',
+    f4: 'December expenses', f5: '6% less than November', f6: 'Groceries', f7: 'Restaurants', f8: 'Transport',
+    f9: 'Total invested', f10: '<b style="color:var(--pg)">+R$ 2.981,40</b> return · 8,5%',
+    fDesc: 'A personal expense tracker with a minimalist look, for phone and desktop. It imports statements as PDF, Excel, CSV, OFX and photos, splits expenses between people, tracks installments and recurring bills, and shows the investment portfolio with live quotes and a monthly dashboard.',
+    code: 'View code on GitHub →',
+    mAria: 'Find my meal screen with sample data',
+    m1: 'Monday, 12:10 PM <span class="pill">Trindade</span>',
+    m2: 'open now', m3: 'with a deal today', m4: 'open, never been',
+    m5: '<i class="on">Open</i><i>All</i><i>Deal today</i>',
+    m6: 'In Trindade', m7: 'Italian · Trindade', m8: 'Open <em>until 3 PM</em>', m9: 'Today: double pasta',
+    m10: 'Japanese · Trindade', m11: 'Closes in 25 min', m12: 'Been there · 12/12', m13: 'Vegetarian · Trindade', m14: 'Open <em>until 4 PM</em>',
+    mDesc: 'You know when you’re at the office and can’t decide where to have lunch? This app was made for exactly that. It shows the restaurants in the neighborhood that are open right now, when each one closes, the deal of the day and the places you’ve already been. Claude searches the web for restaurants and their opening hours, and “open now” is worked out on the device itself.',
+    nextT: 'Next project', nextP: 'New projects show up here as soon as they’re ready, always with the code on GitHub.',
+    talk: 'Let’s talk<span class="dot">.</span>',
+    talkP: 'The fastest way to reach me is on LinkedIn. The code for my projects is on GitHub.'
+  };
+  const co = {
+    pt: ['mar 2017 – ago 2025 · 8 anos e 6 meses', 'tempo integral, no contrato da Jtech'],
+    en: ['Mar 2017 – Aug 2025 · 8 years and 6 months', 'full time, on the Jtech contract']
+  };
+  const els = [...document.querySelectorAll('[data-i18n]')], aels = [...document.querySelectorAll('[data-i18n-aria]')];
+  const PT = {}, PTA = {};
+  els.forEach(e => { PT[e.dataset.i18n] = e.innerHTML; });
+  aels.forEach(e => { PTA[e.dataset.i18nAria] = e.getAttribute('aria-label'); });
+  const flags = [...document.querySelectorAll('.lang button')];
+  const render = l => {
+    const en = l === 'en';
+    document.documentElement.lang = en ? 'en' : 'pt-BR';
+    els.forEach(e => { const k = e.dataset.i18n; e.innerHTML = en ? (EN[k] ?? PT[k]) : PT[k]; });
+    aels.forEach(e => { const k = e.dataset.i18nAria; e.setAttribute('aria-label', en ? (EN[k] ?? PTA[k]) : PTA[k]); });
+    march.innerHTML = steps.map(([w, r, k, we, re], i) => `<div class="step${i === n - 1 ? ' now' : ''}">${fig(i, k)}<time>${en ? we : w}</time><h3>${en ? re : r}</h3></div>`).join('') +
+      `<div class="co" style="grid-column:1/${n}">Jtech Soluções em Informática<span>${co[l][0]}</span></div><div class="co now" style="grid-column:${n}/${n + 1}">Koopere<span>${co[l][1]}</span></div>`;
+    document.getElementById('skills').innerHTML = skills.map(([s, k, e]) => `<span${k ? ' class="k"' : ''}>${en && e ? e : s}</span>`).join('');
+    flags.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  };
+  let lang = 'pt';
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    lang = q === 'en' || q === 'pt' ? q : (localStorage.getItem('lang') === 'en' ? 'en' : 'pt');
+  } catch (e) {}
+  render(lang);
+  flags.forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    render(lang);
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }));
 }
 </script>
 </body>
