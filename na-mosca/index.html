@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Na Mosca</title>
+<meta name="claude:search" content="Na Mosca é um jogo de festa para jogar num celular só, em dois times. Quem dá a pista vê um alvo escondido numa régua entre dois extremos, dá uma pista, e o time arrasta o ponteiro para tentar acertar. Visual laranja e amarelo, com régua, cartas e placar. É um jogo de adivinhar no espectro, parecido com jogos de pista e ponteiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ff6a2b,#170f2a);--ink:light-dark(#1d1433,#fff4e6);--soft:light-dark(#ffe0cf,#2a1f47);
+--panel:light-dark(#fff8f1,#231a3d);--pink:light-dark(#1d1433,#fff4e6);--sun:#ffd23f;--hot:#ff4d2e;--deep:#1d1433;--cream:#fff8f1;
+--cover:light-dark(#1d1433,#ff6a2b);--btn:light-dark(#1d1433,#ffd23f);--btnink:light-dark(#fff8f1,#1d1433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+header{display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);max-width:760px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font:800 26px/1 "Baloo 2",sans-serif}
+.logo svg{width:34px;height:34px}
+.score{margin-left:auto;display:flex;gap:6px}
+.chip{background:var(--panel);color:var(--ink);border-radius:14px;padding:4px 10px;text-align:center;min-width:64px;border:3px solid transparent}
+.chip b{display:block;font:800 22px/1 "Baloo 2",sans-serif}
+.chip small{display:block;font-size:13px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.on{border-color:var(--sun)}
+main{max-width:760px;margin:0 auto;padding:4px max(16px,4vw) 32px}
+.screen{display:grid;gap:16px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:clamp(30px,7vw,44px)}
+p{margin:0}
+.lead{font-size:17px;max-width:60ch}
+/* device */
+.dev{background:var(--panel);color:var(--ink);border-radius:26px;padding:16px 14px 18px;box-shadow:0 10px 0 rgba(29,20,51,.25)}
+.ends{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:14px}
+.ends span{border-radius:16px;padding:10px 12px;font:800 clamp(17px,4.2vw,22px)/1.15 "Baloo 2",sans-serif;display:flex;align-items:center}
+.ends .l{background:var(--sun);color:var(--deep)}
+.ends .r{background:var(--hot);color:var(--cream);justify-content:flex-end;text-align:right}
+.ends i{align-self:center;font-style:normal;font-weight:800;opacity:.6}
+.track{position:relative;height:96px;border-radius:18px;background:#fff;overflow:hidden;touch-action:none;
+background-image:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#1d143322 calc(10% - 2px) 10%),linear-gradient(90deg,#fff3c4,#fff,#ffd9cf);border:3px solid var(--deep)}
+.band{position:absolute;top:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:800 16px/1 "Baloo 2",sans-serif}
+.b1{background:#ffd23f;color:#1d1433}.b2{background:#ff8a3d;color:#1d1433}.b3{background:#1d1433;color:#ffd23f}
+.cover{position:absolute;inset:0;background:var(--cover);
+background-image:repeating-linear-gradient(135deg,transparent 0 14px,#ffffff14 14px 28px);display:grid;place-items:center;
+color:var(--sun);font:800 40px/1 "Baloo 2",sans-serif;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.cover.open{transform:translateY(-102%)}
+.needle{position:absolute;top:-4px;bottom:-4px;width:0;z-index:3;transition:left .08s linear}
+.needle::before{content:"";position:absolute;left:-4px;top:0;bottom:22px;width:8px;background:#fff;border:2px solid #1d1433;border-radius:4px}
+.needle::after{content:"";position:absolute;left:-17px;bottom:0;width:34px;height:34px;border-radius:50%;background:#ffd23f;border:4px solid #1d1433}
+.track.go{cursor:grab}
+.scale{display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-top:6px;padding:0 2px}
+.clue{background:var(--deep);color:var(--sun);border-radius:18px;padding:14px 16px;font:800 clamp(24px,6vw,34px)/1.1 "Baloo 2",sans-serif;text-align:center;overflow-wrap:anywhere}
+.clue small{display:block;font:700 13px/1.4 Nunito,sans-serif;color:var(--cream);opacity:.8;margin-bottom:4px}
+/* controls */
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:800 18px/1 "Baloo 2",sans-serif;border:0;border-radius:16px;min-height:52px;padding:12px 20px;cursor:pointer;background:var(--btn);color:var(--btnink);box-shadow:0 5px 0 rgba(0,0,0,.25);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button.alt{background:var(--panel);color:var(--ink)}
+button.big{flex:1 1 220px;font-size:21px;min-height:60px}
+button.sm{min-height:44px;padding:8px 14px;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.nudge{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:center}
+.nudge button{padding:0;font-size:28px}
+.nudge span{text-align:center;font-weight:700;font-size:15px}
+.panel{background:var(--panel);color:var(--ink);border-radius:22px;padding:16px;display:grid;gap:12px}
+label{font-weight:800;font-size:15px;display:grid;gap:6px}
+input[type=text],select{font:700 16px/1.2 Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:3px solid var(--deep);background:#fff;color:#1d1433;min-height:48px;width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.check{display:flex;align-items:center;gap:10px;font-weight:700}
+.check input{width:26px;height:26px;accent-color:#1d1433}
+ol.how{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ol.how li{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start}
+ol.how b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:#1d1433;font:800 18px/1 "Baloo 2",sans-serif}
+.pts{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.pts span{border-radius:10px;padding:4px 10px}
+.verdict{text-align:center;display:grid;gap:4px}
+.verdict h2{font-size:clamp(40px,11vw,64px)}
+.verdict .n{font:800 28px/1 "Baloo 2",sans-serif}
+.note{font-size:14px;opacity:.85}
+.warn{background:var(--deep);color:var(--cream);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.warn p{flex:1 1 200px}
+.phone{width:110px;margin:8px auto}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="13" width="36" height="14" rx="7" fill="#fff8f1" stroke="#1d1433" stroke-width="3"/><rect x="17" y="13" width="7" height="14" fill="#1d1433"/><rect x="19" y="4" width="3" height="28" rx="1.5" fill="#ffd23f" stroke="#1d1433" stroke-width="1.5"/><circle cx="20.5" cy="33" r="5" fill="#ffd23f" stroke="#1d1433" stroke-width="3"/></svg>Na Mosca</div>
+  <div class="score" id="score"></div>
+</header>
+<main id="app"><p>Carregando o jogo…</p></main>
+<script>
+{
+const CARDS=[
+["Pior sabor de pastel","Melhor sabor de pastel"],["Programa de domingo chato","Programa de domingo perfeito"],
+["Lanche barato","Lanche caro"],["Música para faxina","Música para dormir"],
+["Vilão de novela","Mocinho de novela"],["Pior cobertura de pizza","Melhor cobertura de pizza"],
+["Qualquer um cozinha","Só chef consegue"],["Assunto de elevador","Assunto de terapia"],
+["Presente sem graça de amigo secreto","Presente que todo mundo quer"],["Esporte tranquilo","Esporte radical"],
+["Roupa de ficar em casa","Roupa de casamento"],["Primeiro encontro desastroso","Primeiro encontro perfeito"],
+["Bicho fofo","Bicho assustador"],["Invenção inútil","Invenção que mudou o mundo"],
+["Filme para chorar","Filme para rir"],["Cidade tranquila","Cidade agitada"],
+["Barulho gostoso","Barulho irritante"],["Cheiro bom","Cheiro ruim"],
+["Fruta sem graça","Fruta deliciosa"],["Coisa de criança","Coisa de adulto"],
+["Moda passageira","Clássico eterno"],["Superpoder inútil","Superpoder incrível"],
+["Profissão tranquila","Profissão estressante"],["Comida de festa junina sem graça","Comida de festa junina imperdível"],
+["Feriado esquecível","Feriado imperdível"],["Fácil de desenhar","Difícil de desenhar"],
+["Desculpa esfarrapada","Desculpa convincente"],["Doce","Salgado"],
+["Hábito saudável","Hábito nada saudável"],["Bebida de verão","Bebida de inverno"],
+["Jeito gostoso de acordar","Jeito horrível de acordar"],["Coisa minúscula","Coisa enorme"],
+["Come com a mão","Precisa de garfo e faca"],["Passatempo de vó","Passatempo de adolescente"],
+["Lugar silencioso","Lugar barulhento"],["Dura pouco","Dura para sempre"],
+["Aplicativo inútil","Aplicativo indispensável"],["Pior jeito de gastar R$ 100","Melhor jeito de gastar R$ 100"],
+["Tempero dispensável","Tempero essencial"],["Carnaval de descanso total","Carnaval de folia total"],
+["Fofoca leve","Fofoca bombástica"],["Comida de hospital","Comida de vó"],
+["Mania inofensiva","Mania irritante"],["Coisa limpinha","Coisa nojenta"],
+["Animal lento","Animal rápido"],["Inútil na mochila","Essencial na mochila"],
+["Sobremesa leve","Sobremesa pesada"],["Assunto seguro no almoço de família","Assunto perigoso no almoço de família"],
+["Nome de cachorro comum","Nome de cachorro inusitado"],["Emprego de pesadelo","Emprego dos sonhos"],
+["Viagem barata","Viagem cara"],["Frágil","Indestrutível"],
+["Música brega","Música chique"],["Talento inútil","Talento valioso"],
+["Planta fácil de cuidar","Planta impossível de manter viva"],["Coisa de camelô","Coisa de shopping de luxo"],
+["Gesto nada romântico","Gesto muito romântico"],["Tranquilo fazer descalço","Perigoso fazer descalço"],
+["Comida para dia frio","Comida para dia de calor"],["Gringo nem repara","Gringo estranha muito"],
+["Melhor assistir sozinho","Melhor assistir com a galera"],["Péssimo lugar para cochilar","Ótimo lugar para cochilar"],
+["Todo mundo tem","Raríssimo"],["Fácil de falar","Trava-língua"],
+["Festa calma","Festa caótica"],["Pergunta boba","Pergunta profunda"],
+["Não combina com feijoada","Combina com feijoada"],["Empresto sem pensar","Nunca empresto"],
+["Comida de cinema","Comida de restaurante chique"],["Trilha de academia","Trilha de spa"],
+["Lembrança de viagem brega","Lembrança de viagem linda"],["Coisa que dá preguiça","Coisa que dá energia"]
+];
+const BANDS=[[4,3],[10,2],[16,1]];
+const LABEL={3:"Na mosca!",2:"Perto!",1:"Quase!",0:"Passou longe"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({screen:"setup",teams:[{name:"Time Laranja",score:0},{name:"Time Amarelo",score:0}],goal:10,rival:true,turn:0,round:1,deck:[],card:0,target:50,guess:50,clue:"",bet:null,last:null,ask:false});
+let S;
+
+function draw(){
+  const sc=S.screen==="setup";
+  $("score").innerHTML=sc?"":S.teams.map((t,i)=>`<div class="chip${i===S.turn&&S.screen!=="end"?" on":""}"><b>${t.score}</b><small>${esc(t.name)}</small></div>`).join("");
+  $("app").innerHTML=`<section class="screen">${V[S.screen]()}</section>`;
+  bind();
+  window.scrollTo(0,0);
+}
+const other=()=>1-S.turn;
+const team=i=>esc(S.teams[i].name);
+const card=()=>CARDS[S.card];
+function nextCard(){if(!S.deck.length)S.deck=shuffle(CARDS.map((_,i)=>i));S.card=S.deck.pop();S.target=6+Math.round(Math.random()*88)}
+function points(){const d=Math.abs(S.guess-S.target);for(const[w,p]of BANDS)if(d<=w)return p;return 0}
+
+function device({show,cover,needle,live}){
+  const [l,r]=card();
+  const bands=show?BANDS.slice().reverse().map(([w,p])=>`<div class="band b${p}" style="left:${S.target-w}%;width:${w*2}%">${p}</div>`).join(""):"";
+  return `<div class="dev">
+    <div class="ends"><span class="l">${esc(l)}</span><i>ou</i><span class="r">${esc(r)}</span></div>
+    <div class="track${live?" go":""}" id="track" ${live?'role="slider" tabindex="0" aria-label="Ponteiro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+S.guess+'"':""}>
+      ${bands}
+      ${cover?`<div class="cover${cover==="open"?" open":""}" id="cover">?</div>`:""}
+      ${needle?`<div class="needle" id="needle" style="left:${S.guess}%"></div>`:""}
+    </div>
+    <div class="scale"><span>← ${esc(l)}</span><span>${esc(r)} →</span></div>
+  </div>`;
+}
+
+const V={
+setup:()=>`
+  <h2>Uma pista, uma régua, um alvo escondido.</h2>
+  <p class="lead">Quem dá a pista vê onde está o alvo entre dois extremos. O time ouve a pista e arrasta o ponteiro. Quanto mais perto, mais pontos.</p>
+  ${(S.card=5,S.target=78,S.guess=71,device({show:true,needle:true}))}
+  <p class="note">Exemplo: o alvo está quase em "Melhor cobertura de pizza". A pista "calabresa com cebola" levou o ponteiro para perto dele.</p>
+  <div class="panel">
+    <div class="two">
+      <label>Nome do primeiro time<input type="text" id="tA" maxlength="22" value="${team(0)}"></label>
+      <label>Nome do segundo time<input type="text" id="tB" maxlength="22" value="${team(1)}"></label>
+    </div>
+    <div class="two">
+      <label>Vence quem fizer
+        <select id="goal">${[6,10,15,20].map(n=>`<option value="${n}"${n===S.goal?" selected":""}>${n} pontos</option>`).join("")}</select></label>
+      <label class="check"><input type="checkbox" id="rival"${S.rival?" checked":""}> Aposta do rival (vale 1 ponto)</label>
+    </div>
+    <button class="big" id="start">Começar o jogo</button>
+  </div>
+  <div class="panel">
+    <h3>Como jogar</h3>
+    <ol class="how">
+      <li><b>1</b><p>Um jogador do time da vez pega o celular e vê o alvo escondido na régua, entre os dois extremos da carta.</p></li>
+      <li><b>2</b><p>Ele inventa uma pista que mostre onde fica o alvo e fala em voz alta. Depois esconde o alvo e passa o celular.</p></li>
+      <li><b>3</b><p>O time conversa e arrasta o ponteiro até onde acha que o alvo está.</p></li>
+      <li><b>4</b><p>O outro time aposta se o alvo está mais para a esquerda ou para a direita do ponteiro. Aí a régua se abre.</p></li>
+    </ol>
+    <div class="pts"><span class="b3">Na mosca: 3</span><span class="b2">Perto: 2</span><span class="b1">Quase: 1</span><span style="background:var(--soft)">Aposta certa do rival: 1</span></div>
+    <p class="note">Os times se revezam a cada rodada, e quem dá a pista muda dentro do time. A aposta do rival não pontua quando o time acerta na mosca.</p>
+  </div>`,
+pass:()=>`
+  <h2>Rodada ${S.round}: vez do ${team(S.turn)}</h2>
+  <svg class="phone" viewBox="0 0 110 150" aria-hidden="true"><rect x="22" y="6" width="66" height="128" rx="14" fill="#1d1433"/><rect x="29" y="18" width="52" height="98" rx="6" fill="#fff8f1"/><rect x="34" y="60" width="42" height="14" rx="7" fill="#ffd23f" stroke="#1d1433" stroke-width="2"/><rect x="52" y="60" width="6" height="14" fill="#1d1433"/><path d="M6 140c14-10 26-12 40-8" stroke="#fff8f1" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104 140c-14-10-26-12-40-8" stroke="#fff8f1" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+  <p class="lead">Passe o celular para quem vai dar a pista no ${team(S.turn)}. Todo o resto vira o rosto.</p>
+  <button class="big" id="show">Sou eu. Mostrar o alvo</button>
+  ${S.ask?`<div class="warn"><p>Recomeçar apaga o placar.</p><button class="sm" id="reset">Recomeçar</button><button class="sm alt" id="noask">Continuar</button></div>`:`<div class="row"><button class="sm alt" id="ask">Recomeçar o jogo</button></div>`}`,
+clue:()=>`
+  <h2>Só você pode ver isto</h2>
+  ${device({show:true,needle:false})}
+  <p class="lead">Pense numa pista que coloque o time perto do alvo, no meio do caminho entre os dois extremos.</p>
+  <div class="panel">
+    <label>Sua pista (opcional, para aparecer na tela)<input type="text" id="clueIn" maxlength="40" value="${esc(S.clue)}" placeholder="Ex.: calabresa com cebola"></label>
+    <div class="row"><button class="alt" id="swap">Trocar carta</button><button class="big" id="hide">Esconder o alvo</button></div>
+  </div>`,
+guess:()=>`
+  <h2>${team(S.turn)}, onde está o alvo?</h2>
+  ${S.clue?`<div class="clue"><small>A pista é</small>${esc(S.clue)}</div>`:`<p class="lead">Ouçam a pista de quem deu e arrastem o ponteiro.</p>`}
+  ${device({cover:"closed",needle:true,live:true})}
+  <div class="nudge"><button class="alt" id="minus" aria-label="Ponteiro para a esquerda">‹</button><span>Toque ou arraste na régua</span><button class="alt" id="plus" aria-label="Ponteiro para a direita">›</button></div>
+  <button class="big" id="lock">Travar o palpite</button>`,
+rival:()=>{const[l,r]=card();return `
+  <h2>${team(other())}, a aposta é de vocês</h2>
+  <p class="lead">O alvo está mais para a esquerda ou para a direita do ponteiro? Acertar vale 1 ponto.</p>
+  ${device({cover:"closed",needle:true})}
+  <div class="two"><button class="big" id="betL">← Mais para "${esc(l)}"</button><button class="big" id="betR">Mais para "${esc(r)}" →</button></div>
+  <div class="row"><button class="sm alt" id="betX">Pular a aposta</button></div>`},
+reveal:()=>{const L=S.last;const done=S.teams.some(t=>t.score>=S.goal)&&S.teams[0].score!==S.teams[1].score;return `
+  <div class="verdict" id="verdict" style="opacity:0;transition:opacity .4s .8s"><h2>${LABEL[L.p]}</h2><span class="n">${team(L.team)} +${L.p}</span>
+  ${L.bet?`<p>${team(1-L.team)} apostou ${L.bet==="l"?"esquerda":"direita"} e ${L.rp?"acertou: +1":L.p===3?"não leva ponto porque foi na mosca":"errou"}.</p>`:""}</div>
+  ${device({show:true,cover:"closed",needle:true})}
+  ${S.clue?`<p class="note">Pista: "${esc(S.clue)}"</p>`:""}
+  <button class="big" id="next">${done?"Ver quem venceu":"Próxima rodada"}</button>`},
+end:()=>{const w=S.teams[0].score>S.teams[1].score?0:1;return `
+  <div class="verdict"><h2>${team(w)} venceu!</h2><span class="n">${S.teams[w].score} a ${S.teams[1-w].score}</span><p>Foram ${S.round} rodadas.</p></div>
+  ${(S.target=50,S.guess=50,device({show:true,needle:true}))}
+  <div class="row"><button class="big" id="again">Jogar de novo</button><button class="alt" id="setupBtn">Mudar times</button></div>`}
+};
+
+function go(screen){S.screen=screen;draw()}
+function setGuess(v){S.guess=Math.max(0,Math.min(100,Math.round(v)));const n=$("needle"),t=$("track");if(n)n.style.left=S.guess+"%";if(t)t.setAttribute("aria-valuenow",S.guess)}
+function startGame(){S.teams.forEach(t=>t.score=0);S.turn=0;S.round=1;S.deck=[];newRound()}
+function newRound(){nextCard();S.clue="";S.guess=50;S.bet=null;S.ask=false;go("pass")}
+function settle(bet){
+  S.bet=bet;const p=points();S.teams[S.turn].score+=p;let rp=0;
+  if(bet&&p<3){const side=S.target<S.guess?"l":"r";if(S.target!==S.guess&&side===bet)rp=1}
+  S.teams[other()].score+=rp;S.last={team:S.turn,p,bet,rp};go("reveal");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$("cover")?.classList.add("open");const v=$("verdict");if(v)v.style.opacity=1}));
+}
+const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev,f)};
+function bind(){
+  on("tA","input",e=>S.teams[0].name=e.target.value.trim()||"Time 1");
+  on("tB","input",e=>S.teams[1].name=e.target.value.trim()||"Time 2");
+  on("goal","change",e=>S.goal=+e.target.value);
+  on("rival","change",e=>S.rival=e.target.checked);
+  on("start","click",()=>{try{localStorage.setItem("namosca-setup",JSON.stringify({n:S.teams.map(t=>t.name),g:S.goal,r:S.rival}))}catch(e){}startGame()});
+  on("show","click",()=>go("clue"));
+  on("ask","click",()=>{S.ask=true;draw()});
+  on("noask","click",()=>{S.ask=false;draw()});
+  on("reset","click",()=>{S.ask=false;S.screen="setup";draw()});
+  on("swap","click",()=>{nextCard();draw()});
+  on("clueIn","input",e=>S.clue=e.target.value.trim());
+  on("hide","click",()=>go("guess"));
+  on("minus","click",()=>setGuess(S.guess-1));
+  on("plus","click",()=>setGuess(S.guess+1));
+  on("lock","click",()=>S.rival?go("rival"):settle(null));
+  on("betL","click",()=>settle("l"));
+  on("betR","click",()=>settle("r"));
+  on("betX","click",()=>settle(null));
+  on("next","click",()=>{const done=S.teams.some(t=>t.score>=S.goal)&&S.teams[0].score!==S.teams[1].score;if(done)return go("end");S.turn=other();S.round++;newRound()});
+  on("again","click",startGame);
+  on("setupBtn","click",()=>go("setup"));
+  const t=$("track");
+  if(t&&t.classList.contains("go")){
+    const at=e=>{const r=t.getBoundingClientRect();setGuess((e.clientX-r.left)/r.width*100)};
+    t.addEventListener("pointerdown",e=>{t.setPointerCapture(e.pointerId);at(e)});
+    t.addEventListener("pointermove",e=>{if(t.hasPointerCapture(e.pointerId))at(e)});
+    t.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){setGuess(S.guess-1);e.preventDefault()}if(e.key==="ArrowRight"){setGuess(S.guess+1);e.preventDefault()}});
+  }
+}
+
+function start(d){
+  S=Object.assign(fresh(),d&&d.screen?d:{});
+  if(!d||!d.screen){try{const s=JSON.parse(localStorage.getItem("namosca-setup")||"null");if(s){S.teams[0].name=s.n[0]||S.teams[0].name;S.teams[1].name=s.n[1]||S.teams[1].name;S.goal=s.g||10;S.rival=s.r!==false}}catch(e){}}
+  if(S.screen==="reveal")S.screen="reveal";
+  draw();
+  if(S.screen==="reveal"){$("cover")?.classList.add("open");const v=$("verdict");if(v)v.style.opacity=1}
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

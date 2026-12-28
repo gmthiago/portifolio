@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ede9);--soft:light-dark(#5c5c5c,#b3a9a3);--line:light-dark(#e6e6e6,#2b221e);--acc:#ff4a1c;--card:light-dark(#f6f6f6,#1b1411)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -108,6 +108,19 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--s
 .ph .st em{font-style:normal;font-weight:400;color:var(--ps)}
 .ph .t{display:inline-block;font-size:.75em;padding:.1em .6em;border-radius:99px;margin-top:.3em;background:var(--pf);color:var(--ps)}
 .ph .t.o{background:color-mix(in srgb,var(--po) 15%,transparent);color:var(--po)}
+.ph.nm{--nb:light-dark(#ff6a2b,#170f2a);--nk:light-dark(#1d1433,#fff4e6);--np:light-dark(#fff8f1,#231a3d);background:var(--nb);color:var(--nk);font-family:"Baloo 2",system-ui,sans-serif}
+.ph.nm .sub{color:inherit;opacity:.85}
+.ph.nm .pill{background:var(--np);color:var(--nk)}
+.ph .dv{background:var(--np);border-radius:1.2em;padding:.8em .7em .9em;margin:0 0 .7em}
+.ph .en{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin:0 0 .6em;font-weight:800;line-height:1.1}
+.ph .en span{border-radius:.8em;padding:.5em .6em}
+.ph .en span:first-child{background:#ffd23f;color:#1d1433}
+.ph .en span:last-child{background:#ff4d2e;color:#fff8f1;text-align:right}
+.ph .tk{position:relative;height:4.2em;border-radius:.9em;border:.18em solid #1d1433;background:linear-gradient(90deg,#fff3c4,#fff,#ffd9cf);overflow:hidden}
+.ph .tk i{position:absolute;top:0;bottom:0}
+.ph .tk .n{width:.35em;background:#fff;border:.1em solid #1d1433;border-radius:.2em;margin-left:-.17em}
+.ph .cl{background:#1d1433;color:#ffd23f;border-radius:1em;padding:.6em .8em;text-align:center;font-weight:800;font-size:1.3em}
+.ph .cl small{display:block;color:#fff8f1;font-size:.55em;opacity:.8}
 .march{display:grid;grid-template-columns:repeat(8,minmax(124px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .march:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .step{scroll-snap-align:start;display:flex;flex-direction:column}
@@ -219,6 +232,21 @@ nav .wrap>div{align-items:center}
         <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Claude</span></div>
         <div class="links"><a href="https://github.com/gmthiago/find-my-meal" target="_blank" rel="noopener" data-i18n="code">Ver código no GitHub →</a></div>
       </article>
+      <article class="proj">
+        <div class="art shot" role="img" aria-label="Tela do Na Mosca com um exemplo de rodada" data-i18n-aria="nAria"><div class="ph nm">
+          <h4>Na Mosca</h4>
+          <div class="sub" data-i18n="n1">Rodada 3 <span class="pill">Laranja 4 × 3 Amarelo</span></div>
+          <div class="dv">
+            <div class="en"><span data-i18n="n2">Pior cobertura de pizza</span><span data-i18n="n3">Melhor cobertura de pizza</span></div>
+            <div class="tk"><i style="left:62%;width:32%;background:#ffd23f"></i><i style="left:68%;width:20%;background:#ff8a3d"></i><i style="left:74%;width:8%;background:#1d1433"></i><i class="n" style="left:71%"></i></div>
+          </div>
+          <div class="cl"><small data-i18n="n4">A pista é</small><span data-i18n="n5">calabresa com cebola</span></div>
+        </div></div>
+        <h3>Na Mosca</h3>
+        <p data-i18n="nDesc">Jogo de festa para jogar num celular só, passando de mão em mão, em dois times. Quem dá a pista vê um alvo escondido numa régua entre dois extremos, como "pior" e "melhor cobertura de pizza", e o time arrasta o ponteiro para acertar. Tem 72 cartas com temas do dia a dia e do Brasil, revelação animada e placar.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Claude</span></div>
+        <div class="links"><a href="/na-mosca/" data-i18n="play">Jogar agora →</a><a href="https://github.com/gmthiago/na-mosca" target="_blank" rel="noopener" data-i18n="code">Ver código no GitHub →</a></div>
+      </article>
       <div class="empty next"><h3 data-i18n="nextT">Próximo projeto</h3><p data-i18n="nextP">Novos projetos entram aqui assim que ficarem prontos, sempre com o código no GitHub.</p></div>
     </div>
   </div>
@@ -294,6 +322,10 @@ nav .wrap>div{align-items:center}
     m5: '<i class="on">Open</i><i>All</i><i>Deal today</i>',
     m6: 'In Trindade', m7: 'Italian · Trindade', m8: 'Open <em>until 3 PM</em>', m9: 'Today: double pasta',
     m10: 'Japanese · Trindade', m11: 'Closes in 25 min', m12: 'Been there · 12/12', m13: 'Vegetarian · Trindade', m14: 'Open <em>until 4 PM</em>',
+    nAria: 'Na Mosca screen with a sample round',
+    n1: 'Round 3 <span class="pill">Orange 4 × 3 Yellow</span>', n2: 'Worst pizza topping', n3: 'Best pizza topping', n4: 'The clue is', n5: 'pepperoni and onion',
+    nDesc: 'A party game played on a single phone, passed from hand to hand, in two teams. The clue giver sees a target hidden on a scale between two extremes, like "worst" and "best pizza topping", and the team drags the pointer to hit it. It has 72 cards about everyday life and Brazilian culture, an animated reveal and a scoreboard. The game itself is in Portuguese.',
+    play: 'Play now →',
     mDesc: 'You know when you’re at the office and can’t decide where to have lunch? This app was made for exactly that. It shows the restaurants in the neighborhood that are open right now, when each one closes, the deal of the day and the places you’ve already been. Claude searches the web for restaurants and their opening hours, and “open now” is worked out on the device itself.',
     nextT: 'Next project', nextP: 'New projects show up here as soon as they’re ready, always with the code on GitHub.',
     talk: 'Let’s talk<span class="dot">.</span>',
